@@ -24,6 +24,8 @@ Multilingual-Fact-Checker/
 ├── data/
 │   └── verified_facts.json
 │
+├── telegram_bot.py
+├── Dockerfile
 └── requirements.txt
 ```
 
@@ -41,6 +43,25 @@ uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000
 Open your browser:
 - **Web App:** http://127.0.0.1:8000/
 - **API Swagger Docs:** http://127.0.0.1:8000/docs
+
+### Optional: Run the Telegram Bot
+
+1. Create a bot token via `@BotFather` on Telegram.
+2. Copy `.env.example` to `.env` and set `TELEGRAM_BOT_TOKEN`.
+3. In a second terminal (while FastAPI is running on port `8000`):
+   ```powershell
+   .\.venv\Scripts\python.exe telegram_bot.py
+   ```
+   Supported commands: `/start`, `/help`, `/check <claim>`, `/trending`, or send/forward any claim directly in English, Tamil, or Hindi.
+
+### Run with Docker (One-Command / Cloud Deployment)
+
+```powershell
+docker build -t multilingual-fact-checker .
+docker run -p 8000:8000 multilingual-fact-checker
+```
+
+Then open **http://localhost:8000/** (works cleanly on Render, Railway, or Hugging Face Spaces via `$PORT`).
 
 ## API Endpoints
 
