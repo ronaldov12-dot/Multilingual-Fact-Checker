@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multilingual Fact-Checker &amp; Rumor Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge">AI</span>
+        <div>
+          <h1>Multilingual Fact-Checker &amp; Rumor Tracker</h1>
+          <p class="subtitle">Cross-lingual detection across English, Tamil (தமிழ்), and Hindi (हिन्दी) via Multilingual Embeddings + FAISS + Live RSS</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span id="api-status" class="status-pill status-loading">Connecting...</span>
+        <button id="sync-live-btn" class="btn btn-secondary" type="button">Sync Live Fact-Checks (RSS)</button>
+      </div>
+    </header>
+
+    <div id="toast-banner" class="toast hidden" role="status"></div>
+
+    <section class="kpi-grid" aria-label="System Metrics">
+      <article class="kpi-card">
+        <span class="kpi-label">Verified Facts</span>
+        <strong id="kpi-facts" class="kpi-value">—</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Tracked Claims</span>
+        <strong id="kpi-claims" class="kpi-value">—</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Rumor Clusters</span>
+        <strong id="kpi-clusters" class="kpi-value">—</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Languages Seen</span>
+        <strong id="kpi-languages" class="kpi-value">—</strong>
+      </article>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="check" type="button">Verify Claim</button>
+      <button class="tab-btn" data-tab="claims" type="button">All Tracked Claims</button>
+      <button class="tab-btn" data-tab="clusters" type="button">Rumor Clusters</button>
+      <button class="tab-btn" data-tab="analytics" type="button">Spread Analytics</button>
+      <button class="tab-btn" data-tab="facts" type="button">Knowledge Base (+ Add Fact)</button>
+    </nav>
+
+    <main>
+      <!-- Tab 1: Verify Claim -->
+      <section id="tab-check" class="tab-panel active">
+        <div class="card">
+          <h2>Check a Claim in English, Tamil, or Hindi</h2>
+          <p class="muted">Try a quick multilingual example or paste any forward / rumor below:</p>
+          <div class="sample-row">
+            <button class="chip" type="button" data-sample="Drinking hot salt water cures respiratory viral infections completely.">English: Salt Water Myth</button>
+            <button class="chip" type="button" data-sample="வெதுவெதுப்பான உப்பு தண்ணீர் குடித்தால் வைரஸ் காய்ச்சல் குணமாகும்.">Tamil: Salt Water Myth</button>
+            <button class="chip" type="button" data-sample="अगले महीने से 500 रुपये के नोट बंद होने जा रहे हैं।">Hindi: Rs 500 Note Rumor</button>
+            <button class="chip" type="button" data-sample="5G டவர் கதிர்வீச்சால் பறவைகள் உயிரிழக்கின்றன.">Tamil: 5G Tower Rumor</button>
+            <button class="chip" type="button" data-sample="Students will get free metro train rides every Sunday starting next week.">English: Emerging Rumor</button>
+          </div>
+
+          <form id="check-form">
+            <textarea
+              id="claim-input"
+              rows="4"
+              placeholder="Paste any claim, WhatsApp forward, or news headline in English, தமிழ், or हिन्दी..."
+              required
+            ></textarea>
+            <div class="form-options">
+              <label class="checkbox-label">
+                <input id="record-claim-chk" type="checkbox" checked />
+                Log claim in Rumor Tracker database
+              </label>
+              <label class="checkbox-label">
+                <input id="live-search-chk" type="checkbox" checked />
+                Search live Fact-Check RSS &amp; Wikipedia if not in local KB
+              </label>
+            </div>
+            <div class="form-actions">
+              <button id="check-submit-btn" class="btn btn-primary" type="submit">Run Multilingual Fact-Check</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="verdict-result" class="hidden"></div>
+      </section>
+
+      <!-- Tab 2: All Tracked Claims -->
+      <section id="tab-claims" class="tab-panel">
+        <div class="card">
+          <div class="panel-header">
+            <div>
+              <h2>All Stored Claims Log</h2>
+              <p class="muted">Every claim submitted across web, API, and seed history stored in SQLite.</p>
+            </div>
+            <div class="filter-row">
+              <select id="filter-claim-verdict">
+                <option value="all">All Verdicts</option>
+                <option value="false">FALSE</option>
+                <option value="true">TRUE</option>
+                <option value="misleading">MISLEADING</option>
+                <option value="unverified">UNVERIFIED</option>
+              </select>
+              <select id="filter-claim-lang">
+                <option value="all">All Languages</option>
+                <option value="en">English</option>
+                <option value="ta">Tamil</option>
+                <option value="hi">Hindi</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Submitted At</th>
+                  <th>Language</th>
+                  <th>Verdict</th>
+                  <th>Similarity</th>
+                  <th>Channel</th>
+                  <th>Cluster</th>
+                  <th>Claim Text</th>
+                </tr>
+              </thead>
+              <tbody id="claims-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 3: Rumor Clusters -->
+      <section id="tab-clusters" class="tab-panel">
+        <div class="card">
+          <h2>Cross-Lingual Rumor Clusters</h2>
+          <p class="muted">Semantically identical claims in Tamil, Hindi, and English grouped by FAISS centroid clustering. Click a cluster to inspect its variants.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Cluster ID</th>
+                  <th>Verdict</th>
+                  <th>Reports</th>
+                  <th>Languages</th>
+                  <th>Representative Claim</th>
+                  <th>Last Seen</th>
+                </tr>
+              </thead>
+              <tbody id="clusters-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="cluster-detail-card" class="card hidden">
+          <div class="panel-header">
+            <h3 id="cluster-detail-title">Cluster Details</h3>
+            <button id="close-cluster-btn" class="btn btn-secondary btn-sm" type="button">Close</button>
+          </div>
+          <div id="cluster-detail-fact"></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Submitted At</th>
+                  <th>Language</th>
+                  <th>Channel</th>
+                  <th>Similarity</th>
+                  <th>Claim Text</th>
+                </tr>
+              </thead>
+              <tbody id="cluster-variants-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 4: Spread Analytics -->
+      <section id="tab-analytics" class="tab-panel">
+        <div class="analytics-grid">
+          <div class="card">
+            <h3>Verdict Breakdown</h3>
+            <div id="chart-verdicts" class="bar-chart"></div>
+          </div>
+          <div class="card">
+            <h3>Language Distribution</h3>
+            <div id="chart-languages" class="bar-chart"></div>
+          </div>
+          <div class="card">
+            <h3>Submission Channels</h3>
+            <div id="chart-channels" class="bar-chart"></div>
+          </div>
+          <div class="card analytics-wide">
+            <h3>Daily Rumor Spread Over Time</h3>
+            <div id="chart-timeline" class="bar-chart"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 5: Knowledge Base -->
+      <section id="tab-facts" class="tab-panel">
+        <div class="card">
+          <div class="panel-header">
+            <div>
+              <h2>Verified Fact-Check Knowledge Base</h2>
+              <p class="muted">Indexed in FAISS for sub-millisecond cross-lingual matching.</p>
+            </div>
+            <div class="filter-row">
+              <input id="filter-fact-search" type="search" placeholder="Search facts, source, category..." />
+              <select id="filter-fact-verdict">
+                <option value="all">All Verdicts</option>
+                <option value="false">FALSE</option>
+                <option value="misleading">MISLEADING</option>
+                <option value="true">TRUE</option>
+              </select>
+              <button id="kb-sync-btn" class="btn btn-secondary" type="button">Fetch Live Fact-Checks Now</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Language</th>
+                  <th>Verdict</th>
+                  <th>Category</th>
+                  <th>Claim</th>
+                  <th>Source</th>
+                  <th>Published</th>
+                </tr>
+              </thead>
+              <tbody id="facts-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Add a New Verified Fact-Check</h3>
+          <form id="add-fact-form" class="fact-form">
+            <textarea id="fact-claim" rows="3" placeholder="Verified claim statement (English, Tamil, or Hindi)..." required></textarea>
+            <div class="fact-form-row">
+              <select id="fact-verdict">
+                <option value="false">FALSE</option>
+                <option value="misleading">MISLEADING</option>
+                <option value="true">TRUE</option>
+                <option value="unverified">UNVERIFIED</option>
+              </select>
+              <input id="fact-category" type="text" placeholder="Category (e.g. Health, Finance)" value="General" required />
+              <input id="fact-source" type="text" placeholder="Source Name (e.g. PIB Fact Check)" value="PIB Fact Check" required />
+              <input id="fact-url" type="url" placeholder="https://factcheck.pib.gov.in/" value="https://factcheck.pib.gov.in/" required />
+            </div>
+            <textarea id="fact-explanation" rows="3" placeholder="Verdict explanation with evidence details..." required></textarea>
+            <button class="btn btn-primary" type="submit">Add Fact &amp; Update FAISS Index</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

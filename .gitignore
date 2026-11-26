@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Environment & local state
+.env
+*.db
+*.sqlite
+*.sqlite3
+*.faiss
+*.index
+data/faiss_indices/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

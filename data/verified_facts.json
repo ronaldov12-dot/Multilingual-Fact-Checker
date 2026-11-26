@@ -1,0 +1,134 @@
+[
+  {
+    "id": "fact-001",
+    "claim": "Drinking warm salt water or gargling salt water cures viral respiratory infections and COVID-19.",
+    "language": "en",
+    "verdict": "false",
+    "category": "Health",
+    "explanation": "Medical authorities including the WHO confirm that while gargling warm salt water can soothe a sore throat, it does not cure or prevent viral infections such as COVID-19.",
+    "source_name": "World Health Organization (WHO) Mythbusters",
+    "source_url": "https://www.who.int/emergencies/diseases/novel-coronavirus-2019/advice-for-public/myth-busters",
+    "published_date": "2024-03-15"
+  },
+  {
+    "id": "fact-002",
+    "claim": "The Reserve Bank of India has announced that Rs 500 currency notes will be banned and discontinued next month.",
+    "language": "en",
+    "verdict": "false",
+    "category": "Finance",
+    "explanation": "PIB Fact Check and the Reserve Bank of India have repeatedly debunked viral forwards claiming Rs 500 notes are being withdrawn or discontinued. Rs 500 notes remain legal tender.",
+    "source_name": "PIB Fact Check",
+    "source_url": "https://factcheck.pib.gov.in/",
+    "published_date": "2025-01-20"
+  },
+  {
+    "id": "fact-003",
+    "claim": "Eating raw garlic or turmeric milk completely prevents dengue fever and replaces medical treatment.",
+    "language": "en",
+    "verdict": "misleading",
+    "category": "Health",
+    "explanation": "Garlic and turmeric have general anti-inflammatory properties, but there is no clinical evidence that they prevent or cure dengue fever. Delaying hospital care can be dangerous.",
+    "source_name": "Alt News / Health Desk",
+    "source_url": "https://www.altnews.in/",
+    "published_date": "2025-07-10"
+  },
+  {
+    "id": "fact-004",
+    "claim": "பள்ளி மற்றும் கல்லூரிகளுக்கு நாளை அரசு பொது விடுமுறை அறிவித்துள்ளது.",
+    "language": "ta",
+    "verdict": "false",
+    "category": "Education",
+    "explanation": "Viral screenshots claiming an unscheduled statewide holiday for schools and colleges are fabricated unless confirmed by the respective District Collector or State Education Department.",
+    "source_name": "TN Fact Check Unit",
+    "source_url": "https://www.tn.gov.in/",
+    "published_date": "2025-11-12"
+  },
+  {
+    "id": "fact-005",
+    "claim": "Keeping an onion beside your bed absorbs airborne flu viruses overnight.",
+    "language": "en",
+    "verdict": "false",
+    "category": "Health",
+    "explanation": "Viruses require living host cells to replicate and are not magnetically drawn into cut onions. This is a recurring folk myth with no scientific basis.",
+    "source_name": "Reuters Fact Check",
+    "source_url": "https://www.reuters.com/fact-check/",
+    "published_date": "2024-11-04"
+  },
+  {
+    "id": "fact-006",
+    "claim": "केंद्र सरकार सभी नागरिकों को मुफ्त सोलर पैनल और 15000 रुपये नकद दे रही है।",
+    "language": "hi",
+    "verdict": "misleading",
+    "category": "Governance",
+    "explanation": "While PM Surya Ghar Muft Bijli Yojana provides subsidies for rooftop solar installation through the official portal, viral WhatsApp links promising instant free cash transfers of Rs 15,000 are phishing scams.",
+    "source_name": "PIB Fact Check",
+    "source_url": "https://pmsuryaghar.gov.in/",
+    "published_date": "2025-04-18"
+  },
+  {
+    "id": "fact-007",
+    "claim": "ISRO successfully launched and deployed its Gaganyaan uncrewed orbital test flight mission.",
+    "language": "en",
+    "verdict": "true",
+    "category": "Science",
+    "explanation": "ISRO conducts official launch updates and orbital telemetry briefings through its official press releases and mission portal.",
+    "source_name": "ISRO Official Updates",
+    "source_url": "https://www.isro.gov.in/",
+    "published_date": "2025-09-02"
+  },
+  {
+    "id": "fact-008",
+    "claim": "Using a mobile phone while it is plugged in for charging always causes the battery to explode immediately.",
+    "language": "en",
+    "verdict": "misleading",
+    "category": "Technology",
+    "explanation": "Modern smartphones with certified chargers have thermal and overcharge protection circuits. Fire hazards occur mainly when using damaged batteries or uncertified counterfeit chargers, not during normal certified charging.",
+    "source_name": "Boom Live Fact Check",
+    "source_url": "https://www.boomlive.in/fact-check",
+    "published_date": "2025-02-27"
+  },
+  {
+    "id": "fact-009",
+    "claim": "5G mobile towers cause bird deaths and spread radiation sickness in residential areas.",
+    "language": "en",
+    "verdict": "false",
+    "category": "Technology",
+    "explanation": "5G operates using non-ionizing radiofrequency waves well below international ICNIRP safety limits. Scientific studies and DoT India confirm 5G signals do not cause radiation sickness or mass bird deaths.",
+    "source_name": "Department of Telecommunications (DoT) India",
+    "source_url": "https://dot.gov.in/",
+    "published_date": "2024-08-19"
+  },
+  {
+    "id": "fact-010",
+    "claim": "அரசு அறிவிப்பு: அனைத்து ரேஷன் அட்டைதாரர்களுக்கும் நாளை முதல் இலவச மடிக்கணினி வழங்கப்படும்.",
+    "language": "ta",
+    "verdict": "false",
+    "category": "Governance",
+    "explanation": "No official government notification announces free laptops for all ration card holders. Welfare schemes are announced strictly through official state gazettes and verified portals.",
+    "source_name": "TN Fact Check Unit",
+    "source_url": "https://www.tn.gov.in/",
+    "published_date": "2025-10-05"
+  },
+  {
+    "id": "fact-011",
+    "claim": "Boiling tap water eliminates heavy metals such as lead and arsenic completely.",
+    "language": "en",
+    "verdict": "false",
+    "category": "Health",
+    "explanation": "Boiling kills bacteria and viruses, but it does not remove dissolved heavy metals like lead or arsenic; evaporation actually increases their concentration in the remaining water.",
+    "source_name": "WHO Drinking-water Quality Guidelines",
+    "source_url": "https://www.who.int/",
+    "published_date": "2024-06-11"
+  },
+  {
+    "id": "fact-012",
+    "claim": "National Highways Authority of India requires FASTag KYC verification to prevent blacklisting of tags.",
+    "language": "en",
+    "verdict": "true",
+    "category": "Transport",
+    "explanation": "NHAI mandated FASTag KYC completion under its 'One Vehicle, One FASTag' initiative via authorized bank portals and official NHAI channels.",
+    "source_name": "NHAI / PIB Press Release",
+    "source_url": "https://pib.gov.in/",
+    "published_date": "2024-04-01"
+  }
+]
